@@ -1,3 +1,25 @@
+/* Variables del tema claro */
+.tema-claro {
+  --color-fondo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2937;
+  --color-texto-secundario: #6b7280;
+  --color-borde: #e5e7eb;
+  --color-input: #ffffff;
+  --color-fondo-secundario: #f9fafb;
+}
+
+/* Variables del tema oscuro */
+.tema-oscuro {
+  --color-fondo: #111827;
+  --color-superficie: #1f2937;
+  --color-texto: #f9fafb;
+  --color-texto-secundario: #9ca3af;
+  --color-borde: #374151;
+  --color-input: #374151;
+  --color-fondo-secundario: #273449;
+}
+
 
 /* Estilos generales de la aplicación */
 #root {
@@ -856,4 +878,268 @@ body {
   .income-form-card {
     padding: 18px;
   }
+}
+
+
+/* =========================================================
+   TEMA CLARO Y OSCURO
+   Adaptación recuperada de la versión anterior del proyecto
+   ========================================================= */
+
+/* El contenedor principal aplica los colores del tema activo. */
+.app {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera de la aplicación */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 30px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--color-texto);
+}
+
+.theme-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-borde);
+}
+
+/* Pie de página */
+.app footer {
+  margin-top: auto;
+  padding: 20px;
+  text-align: center;
+  background-color: var(--color-superficie);
+  color: var(--color-texto-secundario);
+  border-top: 1px solid var(--color-borde);
+}
+
+.app footer small {
+  font-size: 13px;
+}
+
+/* Elementos generales que deben adaptarse a ambos temas */
+.summary-header h2,
+.summary-card h3,
+.chart-header h3,
+.detail-card h3,
+.transaction-header h3,
+.expense-item-info h4,
+.income-item-info h4,
+.form-header h3 {
+  color: var(--color-texto);
+}
+
+.summary-header p,
+.summary-card p,
+.summary-card span,
+.chart-header p,
+.detail-subtitle,
+.category-percentage,
+.income-date,
+.expense-date,
+.form-header p {
+  color: var(--color-texto-secundario);
+}
+
+/* Superficies de tarjetas */
+.summary-card,
+.chart-card,
+.detail-card,
+.transaction-card,
+.expense-item,
+.income-item,
+.expense-form-card,
+.income-form-card {
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde);
+}
+
+/* Filtros y campos */
+.summary-filters select,
+.transaction-filter select,
+.form-field input,
+.form-field select,
+.expense-edit-form input,
+.income-edit-form input {
+  background-color: var(--color-input);
+  color: var(--color-texto);
+  border-color: var(--color-borde);
+}
+
+.summary-filters select,
+.transaction-filter select,
+.form-field input,
+.form-field select,
+.expense-edit-form input,
+.income-edit-form input {
+  font-family: inherit;
+}
+
+.transaction-filter label,
+.form-field label,
+.expense-edit-form label,
+.income-edit-form label {
+  color: var(--color-texto);
+}
+
+.transaction-filter select:focus,
+.form-field input:focus,
+.form-field select:focus,
+.expense-edit-form input:focus,
+.income-edit-form input:focus {
+  outline-offset: 1px;
+}
+
+/* Elementos secundarios de los históricos */
+.transaction-count,
+.expense-category,
+.transaction-empty {
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto-secundario);
+}
+
+.category-info span,
+.category-info strong {
+  color: var(--color-texto);
+}
+
+.category-progress {
+  background-color: var(--color-borde);
+}
+
+/* Botón cancelar */
+.button-cancel {
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto);
+}
+
+.button-cancel:hover {
+  background: var(--color-borde);
+}
+
+/* Selector de fecha: mantiene el calendario legible en cada tema */
+.form-field input[type="date"] {
+  color-scheme: light;
+}
+
+.tema-oscuro .form-field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Ajustes específicos del modo oscuro */
+.tema-oscuro .summary-card,
+.tema-oscuro .chart-card,
+.tema-oscuro .detail-card,
+.tema-oscuro .transaction-card,
+.tema-oscuro .expense-item,
+.tema-oscuro .income-item,
+.tema-oscuro .expense-form-card,
+.tema-oscuro .income-form-card {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.tema-oscuro .summary-card:hover,
+.tema-oscuro .chart-card:hover,
+.tema-oscuro .detail-card:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+}
+
+.tema-oscuro .transaction-count {
+  color: var(--color-texto-secundario);
+}
+
+.tema-oscuro .expense-category {
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto-secundario);
+}
+
+.tema-oscuro .income-category {
+  background-color: #14532d;
+  color: #bbf7d0;
+}
+
+.tema-oscuro .expense-item:hover,
+.tema-oscuro .income-item:hover {
+  border-color: var(--color-texto-secundario);
+}
+
+.tema-oscuro .form-field input::placeholder {
+  color: var(--color-texto-secundario);
+}
+
+.tema-oscuro .button-edit {
+  background: #312e81;
+  color: #e0e7ff;
+}
+
+.tema-oscuro .button-edit:hover {
+  background: #3730a3;
+}
+
+.tema-oscuro .button-delete {
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+.tema-oscuro .button-delete:hover {
+  background: #991b1b;
+}
+
+/* Mantener los colores semánticos de ingresos, gastos y disponible. */
+.summary-card:nth-child(1) h3 {
+  color: #16a34a;
+}
+
+.summary-card:nth-child(2) h3 {
+  color: #dc2626;
+}
+
+.summary-card:nth-child(3) h3 {
+  color: #2563eb;
+}
+
+/* Cabecera adaptable a pantallas pequeñas */
+@media (max-width: 600px) {
+  .app-header {
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .app-header h1 {
+    font-size: 21px;
+  }
+
+  .theme-toggle {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Corrección de importes en estadísticas: modo oscuro */
+.tema-oscuro .detail-value {
+    color: var(--color-texto) !important;
 }
