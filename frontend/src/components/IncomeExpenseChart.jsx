@@ -30,7 +30,7 @@ export function IncomeExpenseChart({ ingresosYGastosPorMes, añoSeleccionado }) 
                 >
                     <CartesianGrid
                         strokeDasharray="3 3"
-                        stroke="#e5e7eb"
+                        stroke="var(--color-borde)"
                         vertical={false}
                     />
 
@@ -40,14 +40,14 @@ export function IncomeExpenseChart({ ingresosYGastosPorMes, añoSeleccionado }) 
                         angle={-35}
                         textAnchor="end"
                         height={60}
-                        tick={{ fill: '#6b7280', fontSize: 12 }}
+                        tick={{ fill: 'var(--color-texto-secundario)', fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                     />
 
                     <YAxis
                         tickFormatter={(valor) => `${valor} €`}
-                        tick={{ fill: '#6b7280', fontSize: 12 }}
+                        tick={{ fill: 'var(--color-texto-secundario)', fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                         width={75}
@@ -58,8 +58,13 @@ export function IncomeExpenseChart({ ingresosYGastosPorMes, añoSeleccionado }) 
                             `${Number(valor).toFixed(2)} €`
                         ]}
                         contentStyle={{
+                            backgroundColor: 'var(--color-superficie)',
+                            color: 'var(--color-texto)',
                             borderRadius: '10px',
-                            border: '1px solid #e5e7eb'
+                            border: '1px solid var(--color-borde)'
+                        }}
+                        labelStyle={{
+                            color: 'var(--color-texto)'
                         }}
                     />
 

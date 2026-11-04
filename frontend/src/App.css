@@ -1,4 +1,32 @@
 
+/* Variables generales del tema claro */
+.tema-claro {
+  --color-fondo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2937;
+  --color-texto-secundario: #6b7280;
+  --color-borde: #e5e7eb;
+  --color-input: #ffffff;
+  --color-fondo-secundario: #f9fafb;
+}
+
+/* Variables generales del tema oscuro */
+.tema-oscuro {
+  --color-fondo: #111827;
+  --color-superficie: #1f2937;
+  --color-texto: #f9fafb;
+  --color-texto-secundario: #9ca3af;
+  --color-borde: #374151;
+  --color-input: #374151;
+  --color-fondo-secundario: #273449;
+}
+
+/* Transición suave al cambiar de tema */
+.app {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+
 /* Estilos generales de la aplicación */
 #root {
   width: 100%;
@@ -12,8 +40,7 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f6f9;
-  color: #1f2937;
+  background-color: #ffffff;
 }
 
 /* Contenedor principal */
@@ -21,6 +48,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .app-main {
@@ -75,13 +105,13 @@ body {
   margin: 0 0 8px;
   font-size: 24px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-texto);
   line-height: 1.4;
 }
 
 .summary-header p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
 }
 
 /* Filtros de mes y año */
@@ -92,10 +122,10 @@ body {
 
 .summary-filters select {
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-borde);
   border-radius: 8px;
-  background: #ffffff;
-  color: #1f2937;
+  background: var(--color-input);
+  color: var(--color-texto);
   font-size: 14px;
 }
 
@@ -109,8 +139,8 @@ body {
 
 .summary-card {
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -123,7 +153,7 @@ body {
 
 .summary-card p {
   margin: 0 0 14px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 14px;
 }
 
@@ -131,14 +161,14 @@ body {
   margin: 0;
   font-size: 25px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-texto);
   overflow-wrap: anywhere;
 }
 
 .summary-card span {
   display: block;
   margin-top: 10px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 13px;
 }
 
@@ -181,8 +211,8 @@ body {
 .chart-card {
   padding: 24px;
   margin-bottom: 28px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
@@ -194,14 +224,14 @@ body {
 
 .chart-header h3 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 20px;
   font-weight: 700;
 }
 
 .chart-header p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 14px;
 }
 
@@ -238,22 +268,22 @@ body {
 .detail-card {
   min-width: 0;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .detail-card h3 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 18px;
   font-weight: 700;
 }
 
 .detail-subtitle {
   margin: 0 0 20px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 14px;
 }
 
@@ -277,18 +307,18 @@ body {
 }
 
 .category-info span {
-  color: #374151;
+  color: var(--color-texto);
 }
 
 .category-info strong {
-  color: #1f2937;
+  color: var(--color-texto);
   white-space: nowrap;
 }
 
 .category-progress {
   height: 8px;
   overflow: hidden;
-  background: #e5e7eb;
+  background: var(--color-fondo-secundario);
   border-radius: 999px;
 }
 
@@ -302,14 +332,14 @@ body {
 .category-percentage {
   display: block;
   margin-top: 6px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 12px;
   text-align: right;
 }
 
 .detail-value {
   margin: 20px 0 10px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 25px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -335,8 +365,8 @@ body {
 .transaction-card {
   min-width: 0;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
@@ -351,22 +381,22 @@ body {
 
 .transaction-header h3 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 20px;
   font-weight: 700;
 }
 
 .transaction-header p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 14px;
 }
 
 .transaction-count {
   padding: 6px 10px;
-  background: #f3f4f6;
+  background: var(--color-fondo-secundario);
   border-radius: 8px;
-  color: #4b5563;
+  color: var(--color-texto-secundario);
   font-size: 13px;
   white-space: nowrap;
 }
@@ -379,7 +409,7 @@ body {
 }
 
 .transaction-filter label {
-  color: #4b5563;
+  color: var(--color-texto-secundario);
   font-size: 14px;
   font-weight: 600;
 }
@@ -387,10 +417,10 @@ body {
 .transaction-filter select {
   width: 100%;
   padding: 11px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-borde);
   border-radius: 8px;
-  background: #ffffff;
-  color: #1f2937;
+  background: var(--color-input);
+  color: var(--color-texto);
   font-size: 14px;
 }
 
@@ -405,11 +435,12 @@ body {
   gap: 12px;
 }
 
+/* Mensaje cuando no hay movimientos */
 .transaction-empty {
   padding: 24px 12px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   text-align: center;
-  background: #f9fafb;
+  background: var(--color-fondo-secundario);
   border-radius: 10px;
   font-size: 14px;
 }
@@ -427,15 +458,16 @@ body {
 /* Tarjeta individual de cada gasto */
 .expense-item {
   padding: 18px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .expense-item:hover {
-  border-color: #d1d5db;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+  border-color: var(--color-texto-secundario);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
 }
 
 /* Concepto, categoría e importe */
@@ -453,7 +485,7 @@ body {
 
 .expense-item-info h4 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 16px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -462,8 +494,8 @@ body {
 .expense-category {
   display: inline-block;
   padding: 4px 9px;
-  background: #f3f4f6;
-  color: #4b5563;
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto-secundario);
   border-radius: 6px;
   font-size: 12px;
 }
@@ -478,7 +510,7 @@ body {
 
 .expense-date {
   margin: 0 0 16px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 13px;
 }
 
@@ -501,12 +533,12 @@ body {
 }
 
 .button-edit {
-  background: #eef2ff;
-  color: #4338ca;
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto);
 }
 
 .button-edit:hover {
-  background: #e0e7ff;
+  background: var(--color-borde);
 }
 
 .button-delete {
@@ -528,12 +560,12 @@ body {
 }
 
 .button-cancel {
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto);
 }
 
 .button-cancel:hover {
-  background: #e5e7eb;
+  background: var(--color-borde);
 }
 
 /* Formulario para editar el importe */
@@ -545,7 +577,7 @@ body {
 }
 
 .expense-edit-form label {
-  color: #4b5563;
+  color: var(--color-texto-secundario);
   font-size: 13px;
   font-weight: 600;
 }
@@ -553,13 +585,15 @@ body {
 .expense-edit-form input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-borde);
+  background: var(--color-input);
+  color: var(--color-texto);
   border-radius: 8px;
   font-size: 14px;
 }
 
 .expense-edit-form input:focus {
-  outline: 2px solid #c7d2fe;
+  outline: 2px solid var(--color-texto-secundario);
   border-color: #6366f1;
 }
 
@@ -584,15 +618,16 @@ body {
 /* Tarjeta individual de cada ingreso */
 .income-item {
   padding: 18px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .income-item:hover {
-  border-color: #d1d5db;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+  border-color: var(--color-texto-secundario);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
 }
 
 /* Concepto, categoría e importe */
@@ -610,7 +645,7 @@ body {
 
 .income-item-info h4 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 16px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -619,8 +654,8 @@ body {
 .income-category {
   display: inline-block;
   padding: 4px 9px;
-  background: #dcfce7;
-  color: #166534;
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto-secundario);
   border-radius: 6px;
   font-size: 12px;
 }
@@ -635,7 +670,7 @@ body {
 
 .income-date {
   margin: 0 0 16px;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 13px;
 }
 
@@ -666,7 +701,7 @@ body {
 }
 
 .income-edit-form label {
-  color: #4b5563;
+  color: var(--color-texto-secundario);
   font-size: 13px;
   font-weight: 600;
 }
@@ -674,13 +709,15 @@ body {
 .income-edit-form input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-borde);
+  background: var(--color-input);
+  color: var(--color-texto);
   border-radius: 8px;
   font-size: 14px;
 }
 
 .income-edit-form input:focus {
-  outline: 2px solid #bbf7d0;
+  outline: 2px solid var(--color-texto-secundario);
   border-color: #16a34a;
 }
 
@@ -707,8 +744,8 @@ body {
 .expense-form-card {
   padding: 24px;
   margin-bottom: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
@@ -719,14 +756,14 @@ body {
 
 .form-header h3 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--color-texto);
   font-size: 20px;
   font-weight: 700;
 }
 
 .form-header p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-texto-secundario);
   font-size: 14px;
 }
 
@@ -744,7 +781,7 @@ body {
 }
 
 .form-field label {
-  color: #374151;
+  color: var(--color-texto);
   font-size: 14px;
   font-weight: 600;
 }
@@ -754,10 +791,10 @@ body {
   width: 100%;
   min-width: 0;
   padding: 11px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-borde);
+  background: var(--color-input);
+  color: var(--color-texto);
   border-radius: 8px;
-  background: #ffffff;
-  color: #1f2937;
   font-family: inherit;
   font-size: 14px;
 }
@@ -772,9 +809,13 @@ body {
   color-scheme: light;
 }
 
+.tema-oscuro .form-field input[type="date"] {
+  color-scheme: dark;
+}
+
 .form-field input:focus,
 .form-field select:focus {
-  outline: 2px solid #c7d2fe;
+  outline: 2px solid var(--color-texto-secundario);
   border-color: #6366f1;
 }
 
@@ -822,8 +863,8 @@ body {
 .income-form-card {
   padding: 24px;
   margin-bottom: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
@@ -856,4 +897,50 @@ body {
   .income-form-card {
     padding: 18px;
   }
+}
+
+/* Cabecera de la aplicación */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* Título de la aplicación */
+.app-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Botón para cambiar el tema */
+.theme-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-borde);
+}
+
+/* Pie de página */
+footer {
+  margin-top: auto;
+  padding: 20px;
+  text-align: center;
+  background-color: var(--color-superficie);
+  color: var(--color-texto-secundario);
+  border-top: 1px solid var(--color-borde);
+}
+
+footer small {
+  font-size: 13px;
 }

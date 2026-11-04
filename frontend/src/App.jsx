@@ -21,6 +21,18 @@ function App() {
   const [mesSeleccionado, setMesSeleccionado] = useState(new Date().getMonth() + 1)
   const [añoSeleccionado, setAñoSeleccionado] = useState(new Date().getFullYear())
 
+  ///////// Control del tema visual de la aplicación (claro/oscuro) //////////
+  // Estado para controlar el tema visual de la aplicación.
+  // Recuperamos la preferencia guardada en localStorage.
+  const [tema, setTema] = useState(() => {
+    return localStorage.getItem('tema') || 'claro' // recupera el tema guardado
+  })
+
+  // Guardamos el tema seleccionado para mantenerlo al volver a abrir la aplicación.
+  useEffect(() => {
+    localStorage.setItem('tema', tema)
+  }, [tema])
+
   //Con useEffect() hacemos una petición HTTP al backend para obtener los gastos y los ingresos cuando se carga el componente.
   useEffect(() => {
     fetch('http://127.0.0.1:8000/gastos') //fetch solicita los gastos al backend
@@ -153,8 +165,11 @@ function App() {
 
 
   return (
-    <div className="app">
-      <Header />
+    <div className={`app tema-${tema}`}>
+      <Header
+        tema={tema}
+        cambiarTema={() => setTema(tema === 'claro' ? 'oscuro' : 'claro')}
+      />
 
       <main className="app-main">
         <section className="dashboard-section">
