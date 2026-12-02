@@ -3,7 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware # comunica el front con el ba
 from pydantic import BaseModel
 from database import engine, Base, SessionLocal
 from sqlalchemy.orm import Session
-from models import GastoDB, IngresoDB
+from sqlalchemy import func
+from models import GastoDB, IngresoDB, PresupuestoDB
 
 # BaseModel permite definir un modelo de datos que Pydantic validará automáticamente.
 class Gasto(BaseModel):
@@ -17,6 +18,12 @@ class Ingreso(BaseModel):
     importe: float
     fecha: str
     categoria: str
+    
+class Presupuesto(BaseModel):
+    categoria: str
+    limite: float
+    mes: int
+    anio: int
 
 app = FastAPI() # creamos la aplicación
 
@@ -159,3 +166,145 @@ def actualizar_ingreso(ingreso: Ingreso, ingreso_id: int, db: Session = Depends(
     db.refresh(ingreso_editado)
     
     return ingreso_editado
+
+#####################################
+#####################################
+
+# endpoint para listar presupuestos con sus gastos reales
+@app.get("/presupuestos")
+def listar_presupuestos(
+    mes: int,
+    anio: int,
+    db: Session = Depends(get_db)
+):
+    presupuestos = db.query(PresupuestoDB).filter(
+        PresupuestoDB.mes == mes,
+        PresupuestoDB.anio == anio
+    ).all()
+
+    resultado = []
+
+    for presupuesto in presupuestos:
+
+        # calcular el gasto acumulado de la categoría
+        gasto_total = db.query(
+            func.sum(GastoDB.importe) # func.sum() permite sumar los importes de todos los gastos que coincidan con la categoría y el periodo.
+        ).filter(
+            GastoDB.categoria == presupuesto.categoria,
+            GastoDB.fecha.like(f"{anio}-{mes:02d}-%")
+        ).scalar() or 0 # or 0: evita obtener None cuando todavía no hay gastos en esa categoría.
+
+        # calcular el dinero disponible
+        disponible = presupuesto.limite - gasto_total
+
+        # calcular el porcentaje consumido
+        porcentaje = (gasto_total / presupuesto.limite) * 100
+
+        resultado.append({
+            "id": presupuesto.id,
+            "categoria": presupuesto.categoria,
+            "limite": presupuesto.limite,
+            "gastado": round(gasto_total, 2),
+            "disponible": round(disponible, 2),
+            "porcentaje": round(porcentaje, 2),
+            "mes": presupuesto.mes,
+            "anio": presupuesto.anio
+        })
+
+    return resultado
+
+
+
+# endpoint para registrar un presupuesto
+@app.post("/presupuestos")
+def registrar_presupuesto(presupuesto: Presupuesto, db: Session = Depends(get_db)):
+    
+    # comprobar si ya existe un presupuesto para esa categoría y periodo
+    presupuesto_existente = db.query(PresupuestoDB).filter(
+        PresupuestoDB.categoria == presupuesto.categoria,
+        PresupuestoDB.mes == presupuesto.mes,
+        PresupuestoDB.anio == presupuesto.anio
+    ).first()
+
+    if presupuesto_existente:
+        raise HTTPException(
+            status_code=400,
+            detail="Ya existe un presupuesto para esta categoría y periodo"
+        )
+
+    nuevo_presupuesto = PresupuestoDB(
+        categoria=presupuesto.categoria,
+        limite=presupuesto.limite,
+        mes=presupuesto.mes,
+        anio=presupuesto.anio
+    )
+
+    db.add(nuevo_presupuesto)
+    db.commit()
+    db.refresh(nuevo_presupuesto)
+
+    return nuevo_presupuesto
+
+
+# endpoint para editar un presupuesto
+@app.put("/presupuestos/{presupuesto_id}")
+def actualizar_presupuesto( presupuesto_id: int, presupuesto: Presupuesto, db: Session = Depends(get_db)):
+    
+    # buscar el presupuesto a editar por su id
+    presupuesto_editado = db.query(PresupuestoDB).filter(
+        PresupuestoDB.id == presupuesto_id
+    ).first()
+
+    # si no se encuentra el presupuesto, lanzar una excepción HTTP 404
+    if presupuesto_editado is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Presupuesto no encontrado"
+        )
+
+    # comprobar que no exista otro presupuesto con la misma categoría y periodo
+    presupuesto_existente = db.query(PresupuestoDB).filter(
+        PresupuestoDB.categoria == presupuesto.categoria,
+        PresupuestoDB.mes == presupuesto.mes,
+        PresupuestoDB.anio == presupuesto.anio,
+        PresupuestoDB.id != presupuesto_id
+    ).first()
+
+    if presupuesto_existente:
+        raise HTTPException(
+            status_code=400,
+            detail="Ya existe otro presupuesto para esta categoría y periodo"
+        )
+
+    presupuesto_editado.categoria = presupuesto.categoria
+    presupuesto_editado.limite = presupuesto.limite
+    presupuesto_editado.mes = presupuesto.mes
+    presupuesto_editado.anio = presupuesto.anio
+
+    db.commit()
+    db.refresh(presupuesto_editado)
+
+    return presupuesto_editado
+
+
+
+# endpoint para eliminar un presupuesto
+@app.delete("/presupuestos/{presupuesto_id}")
+def eliminar_presupuesto( presupuesto_id: int, db: Session = Depends(get_db)):
+    
+    # buscar el presupuesto a eliminar por su id
+    presupuesto_eliminado = db.query(PresupuestoDB).filter(
+        PresupuestoDB.id == presupuesto_id
+    ).first()
+    
+    # si no se encuentra el presupuesto, lanzar una excepción HTTP 404
+    if presupuesto_eliminado is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Presupuesto no encontrado"
+        )
+
+    db.delete(presupuesto_eliminado)
+    db.commit()
+
+    return presupuesto_eliminado

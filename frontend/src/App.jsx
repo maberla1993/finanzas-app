@@ -3,7 +3,7 @@
 
 import './App.css'
 import { useState, useEffect } from 'react' //useEffect nos permitirá ejecutar una petición a FastAPI cuando se cargue el componente 
-import { eliminarGastoAPI, eliminarIngresoAPI, editarGastoAPI, editarIngresoAPI } from './api.jsx'
+import { eliminarGastoAPI, eliminarIngresoAPI, editarGastoAPI, editarIngresoAPI, obtenerPresupuestosAPI, crearPresupuestoAPI, editarPresupuestoAPI, eliminarPresupuestoAPI } from './api.jsx'
 import { Header } from './Header.jsx'
 import { Footer } from './Footer.jsx'
 import { Summary } from './Summary.jsx'
@@ -11,11 +11,14 @@ import { ExpenseList } from './ExpenseList.jsx'
 import { ExpenseForm } from './ExpenseForm.jsx'
 import { IncomeForm } from './IncomeForm.jsx'
 import { IncomeList } from './IncomeList.jsx'
+import { BudgetSection } from './components/BudgetSection.jsx'
+import { BudgetForm } from './components/BudgetForm.jsx'
 
 function App() {
 
   const [gastos, setGastos] = useState([]); // estado para almacenar los gastos obtenidos del backend. Inicialmente es un array vacío.
   const [ingresos, setIngresos] = useState([]); // estado para almacenar los ingresos obtenidos del backend. 
+  const [presupuestos, setPresupuestos] = useState([]) // estado para almacenar los presupuestos obtenidos del backend. Inicialmente es un array vacío.
 
   // Estados compartidos para filtrar el resumen y los históricos por mes y año.
   const [mesSeleccionado, setMesSeleccionado] = useState(new Date().getMonth() + 1)
@@ -57,6 +60,17 @@ function App() {
       });
   }, []);
 
+  // Cargar presupuestos automáticamente cuando cambie el mes o el año seleccionado
+  useEffect(() => {
+    obtenerPresupuestosAPI(mesSeleccionado, añoSeleccionado)
+      .then(datos => {
+        setPresupuestos(datos)
+      })
+      .catch(error => {
+        console.error('Error al cargar los presupuestos:', error)
+      })
+  }, [mesSeleccionado, añoSeleccionado]) // Esto hace que React vuelva a consultar los presupuestos cada vez que cambies el periodo.
+
   const categorias = [
     'Alimentación',
     'Transporte',
@@ -83,6 +97,9 @@ function App() {
       setGastos(prevGastos =>
         prevGastos.filter((gasto) => gasto.id !== id)
       )
+
+      // Actualizamos los presupuestos después de eliminar el gasto.
+      await actualizarPresupuestos()
 
     } catch (error) {
       console.error('Error al eliminar el gasto:', error)
@@ -130,6 +147,9 @@ function App() {
         )
       )
 
+      // Actualizamos los presupuestos después de eliminar el gasto.
+      await actualizarPresupuestos()
+
     } catch (error) {
       console.error('Error al editar el gasto:', error)
       alert('No se ha podido guardar el cambio')
@@ -163,6 +183,67 @@ function App() {
     }
   }
 
+  /////////////////////////////////////////////////////////
+  /////////////////////////////////////////////////////////
+
+  const editarPresupuesto = async (id, nuevoLimite) => {
+
+    try {
+      // Buscamos el presupuesto que queremos modificar.
+      const presupuestoActual = presupuestos.find(
+        (presupuesto) => presupuesto.id === id
+      )
+
+      if (!presupuestoActual) return
+
+      // Enviamos los datos actualizados al backend.
+      await editarPresupuestoAPI(id, {
+        categoria: presupuestoActual.categoria,
+        limite: nuevoLimite,
+        mes: presupuestoActual.mes,
+        anio: presupuestoActual.anio
+      })
+
+      // Volvemos a consultar los presupuestos.
+      await actualizarPresupuestos()
+
+    } catch (error) {
+      console.error('Error al editar el presupuesto:', error)
+      alert(error.message)
+    }
+  }
+  
+  const eliminarPresupuesto = async (id) => {
+    try {
+
+      await eliminarPresupuestoAPI(id)
+
+      // setPresupuesto() elimina el gasto de la interfaz solo después de recibir una respuesta satisfactoria.
+      setPresupuestos(prevPresupuesto =>
+        prevPresupuesto.filter((presupuesto) => presupuesto.id !== id)
+      )
+
+    } catch (error) {
+      console.error('Error al eliminar el presupuesto:', error)
+      alert('No se ha podido eliminar el presupuesto')
+    }
+  }
+
+  // Función para actualizar los presupuestos después de añadir un gasto o ingreso
+  const actualizarPresupuestos = async () => {
+    try {
+      const datos = await obtenerPresupuestosAPI(
+        mesSeleccionado,
+        añoSeleccionado
+      )
+
+      setPresupuestos(datos)
+
+    } catch (error) {
+      console.error('Error al actualizar los presupuestos:', error)
+    }
+  }
+
 
   return (
     <div className={`app tema-${tema}`}>
@@ -184,6 +265,23 @@ function App() {
           />
         </section>
 
+        <section className="dashboard-section">
+          <BudgetSection
+            presupuestos={presupuestos}
+            editarPresupuesto={editarPresupuesto}
+            eliminarPresupuesto={eliminarPresupuesto}
+          />
+        </section>
+
+        <section className="dashboard-section">
+          <BudgetForm
+            categorias={categorias}
+            mesSeleccionado={mesSeleccionado}
+            añoSeleccionado={añoSeleccionado}
+            actualizarPresupuestos={actualizarPresupuestos}
+          />
+        </section>
+
         <section className="transactions-section">
           <div className="transaction-column">
             <IncomeForm setIngresos={setIngresos} />
@@ -202,6 +300,7 @@ function App() {
             <ExpenseForm
               setGastos={setGastos}
               categorias={categorias}
+              actualizarPresupuestos={actualizarPresupuestos}
             />
 
             <ExpenseList

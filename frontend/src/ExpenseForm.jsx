@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export function ExpenseForm({ setGastos, categorias }) {
+export function ExpenseForm({ setGastos, categorias, actualizarPresupuestos }) {
 
     const [concepto, setConcepto] = useState('')
     const [importe, setImporte] = useState('')
@@ -53,6 +53,8 @@ export function ExpenseForm({ setGastos, categorias }) {
             const nuevoGasto = await respuesta.json()
 
             setGastos(prevGastos => [...prevGastos, nuevoGasto]) // setGastos(...) añade a la interfaz el registro devuelto por el backend, no un identificador inventado por React.
+
+            await actualizarPresupuestos() // Actualizamos los presupuestos después de añadir un gasto para reflejar los cambios en la interfaz.
 
             //Limpiamos los estados concepto e importe para que los inputs queden vacíos después de añadir un gasto
             setConcepto('')

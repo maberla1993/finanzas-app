@@ -20,3 +20,13 @@ class IngresoDB(Base):
     importe = Column(Float, nullable=False)
     fecha = Column(String, nullable=False)
     categoria = Column(String, nullable=False)
+    
+# modelo para presupuestos    
+class PresupuestoDB(Base):
+    __tablename__ = "presupuestos"
+
+    id = Column(Integer, primary_key=True, index=True)
+    categoria = Column(String, nullable=False)
+    limite = Column(Float, nullable=False)
+    mes = Column(Integer, nullable=False)
+    anio = Column(Integer, nullable=False)
