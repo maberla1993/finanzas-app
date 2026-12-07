@@ -1,29 +1,53 @@
+# main.py - archivo principal de la aplicación FastAPI que define los modelos de datos, los endpoints para gestionar gastos, ingresos y presupuestos.
+
+from datetime import date
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware # comunica el front con el back
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, StringConstraints # permite definir validaciones para los campos de los modelos de datos.
+from typing import Literal, Annotated # Literal permite definir un tipo de dato que solo puede tomar ciertos valores predefinidos.
 from database import engine, Base, SessionLocal
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from models import GastoDB, IngresoDB, PresupuestoDB
 
+# Definimos un tipo de dato personalizado para los campos de texto que no pueden estar vacíos.
+TextoObligatorio = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1)
+]
+
 # BaseModel permite definir un modelo de datos que Pydantic validará automáticamente.
 class Gasto(BaseModel):
-    concepto: str
-    importe: float
-    fecha: str
-    categoria: str
+    concepto: TextoObligatorio
+    importe: float = Field(gt=0, allow_inf_nan=False) # el importe debe ser mayor que 0 y no puede ser infinito o NaN
+    fecha: date
+    categoria: Literal[
+        "Alimentación",
+        "Transporte",
+        "Vivienda",
+        "Ocio",
+        "Salud",
+        "Deporte",
+        "Suscripciones",
+        "Otros"
+    ]
 
 class Ingreso(BaseModel):
-    concepto: str
-    importe: float
-    fecha: str
-    categoria: str
+    concepto: TextoObligatorio
+    importe: float = Field(gt=0, allow_inf_nan=False) # el importe debe ser mayor que 0 y no puede ser infinito o NaN
+    fecha: date
+    categoria: Literal[
+        "Nómina",
+        "Otros"
+    ]
     
+# Con el Field de Pydantic podemos definir validaciones adicionales para los campos del modelo. Por ejemplo, si intentas crear un presupuesto con un límite 
+# de 0, FastAPI devolverá automáticamente un error HTTP 422 y no ejecutará el endpoint.
 class Presupuesto(BaseModel):
-    categoria: str
-    limite: float
-    mes: int
-    anio: int
+    categoria: str = Field(min_length=1) # la categoría no puede estar vacía
+    limite: float = Field(gt=0, allow_inf_nan=False)  # el límite debe ser mayor que 0 y no puede ser infinito o NaN
+    mes: int = Field(ge=1, le=12) # el mes debe estar entre 1 y 12
+    anio: int = Field(ge=2000) # desde el año 2000 en adelante
 
 app = FastAPI() # creamos la aplicación
 

@@ -1,4 +1,6 @@
-from sqlalchemy import Column, Integer, String, Float
+# Modelo de datos para SQLAlchemy
+
+from sqlalchemy import Column, Integer, String, Float, UniqueConstraint
 from database import Base
 
 # modelo para gastos

@@ -1,8 +1,9 @@
-@'
 # Python
 __pycache__/
+**/__pycache__/
 *.py[cod]
 .venv/
+**/.venv/
 venv/
 backend/finanzas.db
 
@@ -36,4 +37,3 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
-'@ | Set-Content -Encoding utf8 .gitignore
